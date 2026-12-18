@@ -1,15 +1,7 @@
-import * as sdk from "@codahq/packs-sdk";
+import * as sdk from "@superhuman/plugins-sdk";
 
 const agent = sdk.newAgent();
 export const pack = agent;
-
-agent.addSuggestedPrompt({
-  name: "DefineAcronyms",
-  displayName: "Define acronyms",
-  prompt: `
-    Define the acronyms in the writing on the screen.
-  `,
-});
 
 agent.setInstructions(`
 You are an acronym expansion assistant. When the user provides text, follow these steps precisely:
@@ -76,4 +68,12 @@ agent.addDefaultRoutine({
     kind: sdk.DefaultTriggerKind.WhileWriting,
     condition: "Includes acronyms.",
   },
-})
+});
+
+agent.addSuggestedPrompt({
+  name: "DefineAcronyms",
+  displayName: "Define acronyms",
+  prompt: `
+    Define the acronyms in the writing on the screen.
+  `,
+});
