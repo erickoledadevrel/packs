@@ -70,10 +70,11 @@ agent.addDefaultRoutine({
   },
 });
 
-agent.addSuggestedPrompt({
+agent.addSuggestedAction({
   name: "DefineAcronyms",
   displayName: "Define acronyms",
   prompt: `
-    Define the acronyms in the writing on the screen.
+    Define the acronyms in this writing.
   `,
+  contextual: true,
 });
