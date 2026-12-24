@@ -21,7 +21,7 @@ const MalwareUrl = "https://testsafebrowsing.appspot.com/s/malware.html";
 function mockSafeBrowsingContext() {
   let context = newMockExecutionContext();
   context.fetcher.fetch.callsFake(async (request) => {
-    let payload = JSON.parse(request.body);
+    let payload = JSON.parse(String(request.body));
     let urls: string[] = payload.threatInfo.threatEntries.map((entry) => entry.url);
     let threatTypes: string[] = payload.threatInfo.threatTypes || [];
     let platforms: string[] = payload.threatInfo.platformTypes || [];

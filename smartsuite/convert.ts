@@ -440,17 +440,17 @@ class MemberDatePairColumnConverter extends ColumnConverter<sst.DatePersonField,
 
 class SelectListColumnConverter extends ColumnConverter<string | string[] | sst.Status, ct.Option | ct.Option[]> {
   async _getSchema() {
-    let schema: sdk.Schema = sdk.makeObjectSchema({
+    let schema: sdk.GenericObjectSchema & { allowNewValues?: boolean } = sdk.makeObjectSchema({
       properties: {
         label: { type: sdk.ValueType.String },
         value: { type: sdk.ValueType.String },
       },
       codaType: sdk.ValueHintType.SelectList,
       options: sdk.OptionsType.Dynamic,
-      allowNewValues: this.column.params.new_choices_allowed || this.column.field_type == "tagsfield",
     });
+    schema.allowNewValues = Boolean(this.column.params.new_choices_allowed || this.column.field_type == "tagsfield");
     if (["multipleselectfield", "tagsfield"].includes(this.column.field_type)) {
-      schema = sdk.makeSchema({
+      return sdk.makeSchema({
         type: sdk.ValueType.Array,
         items: schema,
       });
@@ -575,9 +575,8 @@ class NestedColumnConverter extends ColumnConverter<any, any> {
   }
 
   async _getSchema() {
-    let schema = sdk.makeObjectSchema({
+    let schema: sdk.GenericObjectSchema = sdk.makeObjectSchema({
       properties: {},
-      displayProperty: undefined,
       mutable: false,
     });
     for (let column of this.column.nested) {

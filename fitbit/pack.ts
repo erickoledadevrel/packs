@@ -211,7 +211,7 @@ function getLanguageHeader(units, unitType, profile): string {
   return profile[unitType];
 }
 
-function getDatePage(context: sdk.ExecutionContext, fromDate: Date, toDate: Date, pageSizeDays: number) {
+function getDatePage(context: sdk.SyncExecutionContext<{date: string}>, fromDate: Date, toDate: Date, pageSizeDays: number) {
   let {timezone} = context;
   let fromDateTime = DateTime.fromJSDate(fromDate, {zone: timezone}).startOf("day");
   let toDateTime = DateTime.fromJSDate(toDate, {zone: timezone}).startOf("day");
@@ -231,7 +231,7 @@ function getDatePage(context: sdk.ExecutionContext, fromDate: Date, toDate: Date
   // Determine the start date for this execution.
   let startDateTime = fromDateTime;
   if (context.sync.continuation?.date) {
-    startDateTime = DateTime.fromISO(context.sync.continuation.date as string, {zone: timezone}).startOf("day");
+    startDateTime = DateTime.fromISO(context.sync.continuation.date, {zone: timezone}).startOf("day");
   }
 
   // Determine the end date for this execution.
