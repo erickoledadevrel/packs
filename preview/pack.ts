@@ -1,6 +1,20 @@
 import * as sdk from "@superhuman/plugins-sdk";
 import * as rs from "jsrsasign";
-import { PrivateKeyPEM } from "./credentials";
+
+function loadPrivateKeyPEM(): string {
+  let privateKeyPEM: string;
+  try {
+    privateKeyPEM = require("./credentials").PrivateKeyPEM;
+  } catch {
+    throw new Error("Could not load preview/credentials.ts.");
+  }
+  if (!privateKeyPEM) {
+    throw new Error("preview/credentials.ts must export PrivateKeyPEM.");
+  }
+  return privateKeyPEM;
+}
+
+const PrivateKeyPEM = loadPrivateKeyPEM();
 
 const BaseUrl = "https://preview.erickoleda.com/docs/preview/";
 const OneDaySecs = 24 * 60 * 60;
