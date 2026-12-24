@@ -162,10 +162,20 @@ pack.addFormula({
     if (!parsed.valid) {
       throw new sdk.UserVisibleError(`Invalid phone number: ${input}`);
     }
-    let result: sdk.SchemaType<typeof PhoneSchema> = {...parsed};
-    result.formats = parsed.number;
-    result.input = parsed.number.input;
-    return result;
+    return {
+      input: parsed.number.input,
+      formats: {
+        international: parsed.number.international,
+        national: parsed.number.national,
+        e164: parsed.number.e164,
+        rfc3966: parsed.number.rfc3966,
+        significant: parsed.number.significant,
+      },
+      type: parsed.type,
+      regionCode: parsed.regionCode,
+      countryCode: parsed.countryCode,
+      canBeInternationallyDialled: parsed.canBeInternationallyDialled,
+    };
   },
 });
 
@@ -268,5 +278,5 @@ function formatNumber(input: string, region: string, format: string) {
   if (format && !Formats.includes(format)) {
     throw new sdk.UserVisibleError("Invalid format");
   }
-  return parsed.number[format];
+  return parsed.number[format || "e164"];
 }

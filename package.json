@@ -87,7 +87,7 @@
     "typescript": "^5.8.3"
   },
   "scripts": {
-    "test": "mocha **/*_test.ts --ignore node_modules/**/* --import=tsx",
+    "test": "mocha",
     "postinstall": "npx patch-package && sh bin/patch.sh",
     "generate-fonts": "tsx asciify/utils/generate-fonts.ts",
     "backup": "tsx bin/backup.ts",
