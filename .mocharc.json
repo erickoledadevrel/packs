@@ -1,0 +1,5 @@
+{
+  "spec": "**/*_test.ts",
+  "ignore": ["**/node_modules/**"],
+  "require": "tsx/cjs"
+}
