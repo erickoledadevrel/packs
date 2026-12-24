@@ -1,4 +1,4 @@
-import * as coda from '@codahq/packs-sdk';
+import * as sdk from "@superhuman/plugins-sdk";
 import * as schemas from './schemas';
 
 export const pack = sdk.newPack();
