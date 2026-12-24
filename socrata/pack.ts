@@ -1,6 +1,20 @@
 import * as sdk from "@superhuman/plugins-sdk";
-import { AppToken } from "./credentials";
 const urlParse = require('url-parse');
+
+function loadAppToken(): string {
+  let appToken: string;
+  try {
+    appToken = require("./credentials").AppToken;
+  } catch {
+    throw new Error("Could not load socrata/credentials.ts.");
+  }
+  if (!appToken) {
+    throw new Error("socrata/credentials.ts must export AppToken.");
+  }
+  return appToken;
+}
+
+const AppToken = loadAppToken();
 
 export const pack = sdk.newPack();
 
