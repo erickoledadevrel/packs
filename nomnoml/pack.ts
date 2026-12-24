@@ -19,7 +19,7 @@ pack.addFormula({
   codaType: sdk.ValueHintType.ImageReference,
   cacheTtlSecs: OneDaySecs,
   onError: async function (e) {
-    throw new sdk.UserVisibleError(e);
+    throw new sdk.UserVisibleError(e.message, e);
   },
   execute: async function (args, context) {
     let [code] = args;
