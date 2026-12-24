@@ -1,4 +1,4 @@
-import * as coda from '@codahq/packs-sdk';
+import * as sdk from "@superhuman/plugins-sdk";
 
 export const ProductSchema = sdk.makeObjectSchema({
   properties: {
